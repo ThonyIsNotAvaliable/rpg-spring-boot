@@ -3,6 +3,11 @@ package com.rpg_solo.jogo.model.Itens;
 import com.rpg_solo.jogo.interfaces.Usavel;
 import com.rpg_solo.jogo.model.Players.Personagem;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("POCAO")
 public class Pocao extends Item implements Usavel {
 
     private int vida;

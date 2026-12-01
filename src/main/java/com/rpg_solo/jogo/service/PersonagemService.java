@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.rpg_solo.jogo.interfaces.Usavel;
 import com.rpg_solo.jogo.model.Inimigos.Inimigo;
 import com.rpg_solo.jogo.model.Itens.Item;
+import com.rpg_solo.jogo.model.Itens.Pocao;
 import com.rpg_solo.jogo.model.Players.Guerreiro;
 import com.rpg_solo.jogo.model.Players.Mago;
 import com.rpg_solo.jogo.model.Players.Personagem;
@@ -26,16 +27,18 @@ public class PersonagemService {
         this.inimigoRepository = inimigoRepository;
     }
 
-    public Personagem criar(String nome, String tipoPersonagem) throws Exception {
+    public Personagem criar(String nome, String tipoPersonagem) {
         Personagem personagem;
 
-        if (tipoPersonagem.equals("GUERREIRO")) {
+        if (tipoPersonagem.equalsIgnoreCase("GUERREIRO")) {
             personagem = new Guerreiro(nome);
-        } else if (tipoPersonagem.equals("MAGO")) {
+        } else if (tipoPersonagem.equalsIgnoreCase("MAGO")) {
             personagem = new Mago(nome);
         } else {
-            throw new Exception("O personagem deve ser GUERREIRO ou MAGO");
+            throw new RuntimeException("O personagem deve ser GUERREIRO ou MAGO");
         }
+
+        personagem.getInventario().add(new Pocao("Poção de Vida", 10, 30));
         return repository.save(personagem);
     }
 
@@ -52,17 +55,17 @@ public class PersonagemService {
         personagem.getInventario().add(item);
     }
 
-    public void removerItem(Personagem personagem, Item item) throws Exception {
+    public void removerItem(Personagem personagem, Item item) {
         if (!personagem.getInventario().contains(item)) {
-            throw new Exception("Inventário não contém item");
+            throw new RuntimeException("Inventário não contém item");
         }
 
         personagem.getInventario().remove(item);
     }
 
-    public void usarItem(Personagem personagem, Item item) throws Exception {
+    public void usarItem(Personagem personagem, Item item) {
         if (!personagem.getInventario().contains(item)) {
-            throw new Exception("Inventário não contém item");
+            throw new RuntimeException("Inventário não contém item");
         }
 
         if (item instanceof Usavel) {
@@ -77,6 +80,29 @@ public class PersonagemService {
         List<Personagem> todos = repository.findAll();
 
         return todos.stream().filter(p -> p.getVida() > 0).toList();
+    }
+
+    public Personagem curar(Long id) {
+        Personagem personagem = buscar(id);
+
+        if (personagem.getVida() <= 0) {
+            throw new RuntimeException("Personagem morto não pode ser curado");
+        }
+
+        Item pocao = personagem.getInventario().stream().filter(item -> item instanceof Pocao).findFirst()
+                .orElseThrow(() -> new RuntimeException("Nenhum item de cura disponível"));
+
+        usarItem(personagem, pocao);
+
+        return repository.save(personagem);
+    }
+
+    public Personagem avancar(Long Id, String direcao) {
+        return buscar(Id);
+    }
+
+    public Personagem salvar(Personagem p) {
+        return repository.save(p);
     }
 
 }
