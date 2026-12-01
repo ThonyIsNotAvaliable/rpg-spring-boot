@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.rpg_solo.jogo.model.Players.Personagem;
+import com.rpg_solo.jogo.service.AventuraService;
 import com.rpg_solo.jogo.service.CombateService;
 import com.rpg_solo.jogo.service.PersonagemService;
 
@@ -19,10 +20,13 @@ public class PersonagemController {
 
     private final PersonagemService service;
     private final CombateService combateService;
+    private final AventuraService aventuraService;
 
-    public PersonagemController(PersonagemService service, CombateService combateService) {
+    public PersonagemController(PersonagemService service, CombateService combateService,
+            AventuraService aventuraService) {
         this.service = service;
         this.combateService = combateService;
+        this.aventuraService = aventuraService;
     }
 
     @PostMapping
@@ -46,8 +50,8 @@ public class PersonagemController {
     }
 
     @PostMapping("/{id}/avancar")
-    public Personagem avancar(@PathVariable Long id, @RequestParam String direcao) {
-        return service.avancar(id, direcao);
+    public String avancar(@PathVariable Long id, @RequestParam String direcao) {
+        return aventuraService.avancar(id, direcao);
     }
 
     @PostMapping("/{id}/atacar")

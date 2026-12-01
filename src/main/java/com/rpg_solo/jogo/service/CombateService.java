@@ -2,7 +2,6 @@ package com.rpg_solo.jogo.service;
 
 import org.springframework.stereotype.Service;
 
-import com.rpg_solo.jogo.model.Inimigos.Goblin;
 import com.rpg_solo.jogo.model.Inimigos.Inimigo;
 import com.rpg_solo.jogo.model.Players.Personagem;
 
@@ -14,7 +13,6 @@ public class CombateService {
 
     public CombateService(PersonagemService personagemService) {
         this.personagemService = personagemService;
-        this.inimigoAtual = new Goblin("Goblin");
     }
 
     public String executarAtaque(Long personagemId) {
@@ -25,8 +23,9 @@ public class CombateService {
             throw new RuntimeException("Personagem morto não pode atacar!");
         }
 
-        if (!inimigoAtual.estaVivo()) {
-            throw new RuntimeException("O inimigo já está morto!");
+        if (inimigoAtual == null || !inimigoAtual.estaVivo()) {
+            throw new RuntimeException(
+                    "O inimigo já está morto ou não há inimigos neste cenário. Avance para o próximo cenário!");
         }
 
         String relatorio = personagemAtacar(jogador, inimigoAtual);
@@ -59,5 +58,9 @@ public class CombateService {
 
         return (jogador.getNome() + " ataca " + alvo.getNome() + "!\n" +
                 alvo.getNome() + " agora tem " + alvo.getVida() + " de vida.");
+    }
+
+    public void definirInimigoAtual(Inimigo inimigo) {
+        this.inimigoAtual = inimigo;
     }
 }

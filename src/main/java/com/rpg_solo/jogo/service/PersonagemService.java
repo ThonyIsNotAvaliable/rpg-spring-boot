@@ -6,7 +6,6 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.rpg_solo.jogo.interfaces.Usavel;
-import com.rpg_solo.jogo.model.Inimigos.Inimigo;
 import com.rpg_solo.jogo.model.Itens.Item;
 import com.rpg_solo.jogo.model.Itens.Pocao;
 import com.rpg_solo.jogo.model.Players.Guerreiro;
@@ -95,10 +94,6 @@ public class PersonagemService {
         usarItem(personagem, pocao);
 
         return repository.save(personagem);
-    }
-
-    public Personagem avancar(Long Id, String direcao) {
-        return buscar(Id);
     }
 
     public Personagem salvar(Personagem p) {
