@@ -1,7 +1,7 @@
 package com.rpg_solo.jogo.model.Itens;
 
 import com.rpg_solo.jogo.interfaces.Usavel;
-import com.rpg_solo.jogo.model.Personagem;
+import com.rpg_solo.jogo.model.Players.Personagem;
 
 public class Pocao extends Item implements Usavel {
 

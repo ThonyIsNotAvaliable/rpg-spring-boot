@@ -1,16 +1,23 @@
-package com.rpg_solo.jogo.model;
+package com.rpg_solo.jogo.model.Players;
 
 import java.util.ArrayList;
 
 import com.rpg_solo.jogo.model.Itens.Item;
+import com.rpg_solo.jogo.interfaces.Combatente;
 
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.DiscriminatorType;
+import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
 
 @Entity
-public class Personagem {
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "tipo_classe", discriminatorType = DiscriminatorType.STRING)
+public abstract class Personagem implements Combatente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,6 +35,14 @@ public class Personagem {
     public Personagem(String nome) {
         this.nome = nome;
         this.vida = 100;
+        this.ouro = 0;
+        this.inventario = new ArrayList<>();
+        this.dano = 10;
+    }
+
+    public Personagem(String nome, int vida) {
+        this.nome = nome;
+        this.vida = vida;
         this.ouro = 0;
         this.inventario = new ArrayList<>();
         this.dano = 10;
